@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# sayonara-client (Sayonara)
 
-## Getting Started
+Production Next.js + TypeScript implementation of the Sayonara design system, ported pixel-perfect from the static prototype in `../sayonara-ui`.
 
-First, run the development server:
+## Stack
 
-```bash
+- Next.js 15 (App Router) + React 19 + TypeScript (strict)
+- IBM Plex Sans / Mono via `next/font`
+- No Tailwind, no UI library — design tokens live in CSS variables in `app/globals.css`
+
+## Run it
+
+```
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path | Screen |
+| --- | --- |
+| `/` | Landing |
+| `/components` | Components library (filter / sort / grid+list) |
+| `/components/[id]` | Component detail (overview, API, playground, benchmarks, dependencies, examples, observability) |
+| `/docs` | Docs (sidebar + content + AI assistant) |
+| `/dashboard` | Dashboard (overview, API keys, usage, logs, …) |
+| `/workflow` | Workflow builder canvas |
+| `/pricing` | Pricing tiers + feature compare + FAQ |
+| `/changelog` | Release timeline |
+| `/templates` | Template marketplace |
+| `/onboarding` | Multi-step sign-in & project setup (TopNav / Footer hidden) |
 
-## Learn More
+`⌘K` (or `Ctrl+K`) opens the command palette from any route.
 
-To learn more about Next.js, take a look at the following resources:
+## Design system
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+CSS variables and utility classes (`.btn`, `.card`, `.tag`, `.topnav`, `.code-block`, `.glow-halo`, `.grid-bg`, …) are defined verbatim in [app/globals.css](app/globals.css). The source of truth is [sayonara-ui/styles.css](../sayonara-ui/styles.css).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To add a new icon, append a new entry to [components/Icon.tsx](components/Icon.tsx) and add the name to the union in [types/icons.ts](types/icons.ts).
